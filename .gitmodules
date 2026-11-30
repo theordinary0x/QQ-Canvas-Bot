@@ -1,0 +1,3 @@
+[submodule "qq_canvas_bot/plugins/nonebot-plugin-canvas-lms"]
+	path = qq_canvas_bot/plugins/nonebot-plugin-canvas-lms
+	url = https://github.com/WorldHim/nonebot-plugin-canvas-lms.git
