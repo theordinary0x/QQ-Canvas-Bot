@@ -10,8 +10,9 @@
 ## Documentation
 
 See [Docs](https://nonebot.dev/)
-克隆之后怎么做?
-`pip install uv #安装uv`
-`uv sync #依赖`
-`uv tool install nb-cli #用于启动机器人`
+
+# 克隆之后怎么做?
+`pip install uv #安装uv` .
+`uv sync #依赖` .
+`uv tool install nb-cli #用于启动机器人` .
 
