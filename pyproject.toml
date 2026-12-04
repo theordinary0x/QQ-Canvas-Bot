@@ -9,6 +9,7 @@ dependencies = [
     "nonebot-adapter-qq>=1.7.4",
     "nonebot-plugin-apscheduler>=0.5.0",
     "nonebot-plugin-localstore>=0.7.4",
+    "nonebot-plugin-canvas-lms",
 ]
 
 [project.optional-dependencies]
@@ -31,6 +32,8 @@ nonebot-adapter-qq = [
 "@local" = []
 nonebot-plugin-apscheduler = ["nonebot_plugin_apscheduler"]
 nonebot-plugin-localstore = ["nonebot_plugin_localstore"]
+nonebot-plugin-canvas-lms = ["nonebot_plugin_canvas_lms"]
+
 [tool.ruff]
 line-length = 88
 target-version = "py39"
@@ -104,6 +107,14 @@ keep-runtime-typing = true
 pythonVersion = "3.9"
 pythonPlatform = "All"
 typeCheckingMode = "standard"
+
+[tool.uv.workspace]
+members = [
+    "qq_canvas_bot/plugins/nonebot-plugin-canvas-lms",
+]
+
+[tool.uv.sources]
+nonebot-plugin-canvas-lms = { workspace = true, editable = true }
 
 [dependency-groups]
 dev = [

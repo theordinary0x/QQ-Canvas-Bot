@@ -141,3 +141,15 @@ dmypy.json
 .pytype/
 
 # End of https://www.toptal.com/developers/gitignore/api/python
+
+#ruff CACHE
+.ruff_cache/
+
+(LOCALSTORE_USE_CWD=true)
+data/
+cache/
+config/
+
+*.log
+logs/
+test_*.py
