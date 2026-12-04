@@ -1,0 +1,26 @@
+[project]
+name = "nonebot-plugin-canvas-lms"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "WorldHim", email = "worldhim@hotmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "canvasapi>=3.6.0",
+    "cryptography>=41.0.0",
+    "nonebot-adapter-qq>=1.7.4",
+    "nonebot-plugin-apscheduler>=0.5.0",
+    "nonebot-plugin-localstore>=0.7.4",
+    "nonebot2[httpx]>=2.5.0",
+    "pydantic>=2.14.4",
+    "tzdata>=2024.1",
+]
+
+[project.scripts]
+nonebot-plugin-canvas-lms = "nonebot_plugin_canvas_lms:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
