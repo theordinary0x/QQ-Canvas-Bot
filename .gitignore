@@ -141,3 +141,9 @@ dmypy.json
 .pytype/
 
 # End of https://www.toptal.com/developers/gitignore/api/python
+
+
+# NoneBot data
+cache/
+config/
+data/
