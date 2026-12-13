@@ -18,8 +18,7 @@ Built on [NoneBot2](https://nonebot.dev/) and the official QQ Bot API. The core 
 
 ## Requirements
 
-- Python 3.12+
-- [uv](https://docs.astral.sh/uv/) and [nb-cli](https://nb-cli.nonebot.dev/)
+- Docker with Compose v2 (recommended), or Python 3.12+ with [uv](https://docs.astral.sh/uv/) and [nb-cli](https://nb-cli.nonebot.dev/) for local development
 - A QQ bot application (AppID / AppSecret) with direct-message capability enabled
 - A Canvas instance URL and a personal access token (Canvas → Account → Settings → New Access Token)
 
@@ -29,17 +28,25 @@ Built on [NoneBot2](https://nonebot.dev/) and the official QQ Bot API. The core 
 git clone https://github.com/theordinary0x/QQ-Canvas-Bot.git
 cd QQ-Canvas-Bot
 
-pip install uv
-uv sync
-pip install nb-cli
-
 cp .env.example .env   # Windows: copy .env.example .env
 # edit .env and fill in the settings below
 
-nb run
+docker compose up -d --build
+docker compose logs -f
 ```
 
 The Canvas access token is validated on startup. Seeing `Canvas token check passed` in the log means the configuration is correct.
+
+### Persisting data
+
+`docker-compose.yml` already mounts `./data`, `./config`, and `./cache` into the container, so the poll baseline and subscription survive rebuilds. Remove those volumes if you prefer ephemeral state.
+
+### Updating
+
+```sh
+git pull
+docker compose up -d --build
+```
 
 ## Configuration
 
@@ -109,17 +116,21 @@ Managed by `nonebot-plugin-localstore`. With `LOCALSTORE_USE_CWD=true` the files
 
 Deleting `state.json` makes the next poll rebuild the baseline; historical changes are not replayed.
 
-## Docker deployment
+## Local development
 
 ```sh
-uv lock                 # generate uv.lock first; the Dockerfile depends on it
-docker compose up -d --build
+pip install uv
+uv sync
+pip install nb-cli
+
+cp .env.example .env   # Windows: copy .env.example .env
+nb run
 ```
 
-`docker-compose.yml` reads `.env` and sets `ENVIRONMENT=prod`. The container timezone is fixed to `Asia/Shanghai`.
-To persist state, mount `data/`, `config/`, and `cache/` as volumes.
+`docker-compose.yml` reads `.env` and sets `ENVIRONMENT=prod`; the container timezone is fixed to `Asia/Shanghai`.
+Running locally with `ENVIRONMENT=dev` also loads `.env.dev` (defaults to `LOG_LEVEL=DEBUG`).
 
-## Development
+Lint and type check:
 
 ```sh
 uv sync --group dev
@@ -129,7 +140,6 @@ uv run pyright
 ```
 
 Style is enforced by `ruff` (line length 88, target Python 3.12) and types are checked by `pyright` in `standard` mode.
-With `ENVIRONMENT=dev`, `.env.dev` is loaded as well (defaults to `LOG_LEVEL=DEBUG`).
 
 ## Project layout
 

@@ -18,8 +18,7 @@
 
 ## 前置要求
 
-- Python 3.12+
-- [uv](https://docs.astral.sh/uv/) 与 [nb-cli](https://nb-cli.nonebot.dev/)
+- Docker 与 Compose v2（推荐），或本地开发用的 Python 3.12+ 与 [uv](https://docs.astral.sh/uv/)、[nb-cli](https://nb-cli.nonebot.dev/)
 - 一个 QQ 机器人应用（AppID / AppSecret），并已开通单聊消息能力
 - Canvas 实例地址与个人 Access Token（Canvas → 账户 → 设置 → 新建访问令牌）
 
@@ -29,17 +28,25 @@
 git clone https://github.com/theordinary0x/QQ-Canvas-Bot.git
 cd QQ-Canvas-Bot
 
-pip install uv
-uv sync
-pip install nb-cli
-
 cp .env.example .env   # Windows: copy .env.example .env
 # 编辑 .env，填入下面的配置项
 
-nb run
+docker compose up -d --build
+docker compose logs -f
 ```
 
 启动时会校验 Canvas Access Token，日志出现 `Canvas token check passed` 即表示配置正确。
+
+### 持久化数据
+
+`docker-compose.yml` 已把 `./data`、`./config`、`./cache` 挂载进容器，重建后轮询基线与订阅都会保留。若不需要持久化，删掉这几行 volumes 即可。
+
+### 更新
+
+```sh
+git pull
+docker compose up -d --build
+```
 
 ## 配置
 
@@ -109,17 +116,21 @@ nb run
 
 删除 `state.json` 会让下一次轮询重新建立基线，不会补推历史变更。
 
-## Docker 部署
+## 本地开发
 
 ```sh
-uv lock                 # 首次部署需要生成 uv.lock，Dockerfile 依赖它
-docker compose up -d --build
+pip install uv
+uv sync
+pip install nb-cli
+
+cp .env.example .env   # Windows: copy .env.example .env
+nb run
 ```
 
 `docker-compose.yml` 读取 `.env` 并设置 `ENVIRONMENT=prod`，容器内时区固定为 `Asia/Shanghai`。
-如需持久化状态，可把 `data/`、`config/`、`cache/` 挂载为卷。
+本地以 `ENVIRONMENT=dev` 运行时还会加载 `.env.dev`（默认 `LOG_LEVEL=DEBUG`）。
 
-## 开发
+代码检查：
 
 ```sh
 uv sync --group dev
@@ -129,7 +140,6 @@ uv run pyright
 ```
 
 代码风格由 `ruff` 约束（行宽 88，目标 Python 3.12），类型检查使用 `pyright` 的 `standard` 模式。
-`ENVIRONMENT=dev` 时会额外加载 `.env.dev`（默认 `LOG_LEVEL=DEBUG`）。
 
 ## 项目结构
 

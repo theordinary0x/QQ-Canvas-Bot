@@ -1,0 +1,11 @@
+services:
+  nonebot:
+    build: .
+    env_file:
+      - .env
+    environment:
+      ENVIRONMENT: prod
+    restart: always
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
