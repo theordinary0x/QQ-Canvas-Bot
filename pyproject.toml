@@ -3,12 +3,13 @@ name = "qq-canvas-bot"
 version = "0.1.0"
 description = "qq-canvas-bot"
 readme = "README.md"
-requires-python = ">=3.10, <4.0"
+requires-python = ">=3.12, <4.0"
 dependencies = [
     "nonebot2[httpx,websockets]>=2.5.0",
     "nonebot-adapter-qq>=1.7.4",
     "nonebot-plugin-apscheduler>=0.5.0",
     "nonebot-plugin-localstore>=0.7.4",
+    "nonebot-plugin-canvas-lms",
 ]
 
 [project.optional-dependencies]
@@ -30,10 +31,11 @@ nonebot-adapter-qq = [
 [tool.nonebot.plugins]
 "@local" = []
 nonebot-plugin-apscheduler = ["nonebot_plugin_apscheduler"]
+nonebot-plugin-canvas-lms = ["nonebot_plugin_canvas_lms"]
 nonebot-plugin-localstore = ["nonebot_plugin_localstore"]
 [tool.ruff]
 line-length = 88
-target-version = "py39"
+target-version = "py312"
 
 [tool.ruff.format]
 line-ending = "lf"
@@ -101,9 +103,12 @@ keep-runtime-typing = true
 
 [tool.pyright]
 # For Pylance/Pyright configurations, see https://microsoft.github.io/pyright/#/configuration.
-pythonVersion = "3.9"
+pythonVersion = "3.12"
 pythonPlatform = "All"
 typeCheckingMode = "standard"
+
+[tool.uv.sources]
+nonebot-plugin-canvas-lms = { git = "https://github.com/WorldHim/nonebot-plugin-canvas-lms.git" }
 
 [dependency-groups]
 dev = [
