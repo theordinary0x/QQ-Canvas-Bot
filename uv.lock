@@ -677,8 +677,8 @@ wheels = [
 
 [[package]]
 name = "nonebot-plugin-canvas-lms"
-version = "1.0.0"
-source = { git = "https://github.com/WorldHim/nonebot-plugin-canvas-lms.git#c72c9e8cf68d28731d65be27b4c1c48b4db553e8" }
+version = "1.1.0"
+source = { git = "https://github.com/WorldHim/nonebot-plugin-canvas-lms.git#f59ef039bea5464456f502e7029dc78fc3a00e08" }
 dependencies = [
     { name = "canvasapi" },
     { name = "cryptography" },
