@@ -22,6 +22,11 @@ WORKDIR /app
 ENV TZ=Asia/Shanghai
 ENV PYTHONPATH=/app
 
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends fontconfig fonts-noto-cjk \
+  && fc-cache -f \
+  && rm -rf /var/lib/apt/lists/*
+
 COPY --from=requirements_stage /tmp/bot.py /app
 
 COPY --from=requirements_stage /wheel /wheel
